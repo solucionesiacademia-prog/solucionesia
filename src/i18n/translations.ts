@@ -73,12 +73,14 @@ export const translations = {
     },
     services: {
       heading: "Nuestros servicios",
+      intro: "Ayudamos a negocios con actividad real a resolver los puntos donde se corta el recorrido de un cliente: desde que te descubren hasta que te compran.",
       items: [
-        { title: "Landings", description: "Ideal para empezar rápido y convertir visitas en clientes." },
-        { title: "Tiendas Virtuales", description: "Vendé online con carrito seguro y pagos integrados." },
-        { title: "Herramientas / Apps", description: "Automatizá tu día a día con dashboards y gamificación." },
+        { title: "Presencia digital", description: "Webs, landing pages, cartas digitales y catálogos que presentan tu negocio con claridad y facilitan el contacto." },
+        { title: "Contenido comercial", description: "Videos, fotos y piezas gráficas para mostrar tus productos y servicios como corresponden." },
+        { title: "Atención y automatización", description: "WhatsApp ordenado: respuestas automáticas, clasificación de consultas y derivación al área indicada sin demoras." },
       ],
-      cta: "Ver paquetes y precios",
+      cta: "Pedir diagnóstico sin cargo",
+      ctaDetail: "Conocé el enfoque completo →",
     },
     portfolio: {
       heading1: "Proyectos que ",
@@ -113,51 +115,66 @@ export const translations = {
       waPrefix: "Hola! Soy",
     },
     footer: {
-      priceNote: "Precios adaptados a tu región – cotización final por WhatsApp.",
+      priceNote: "Cotización a medida para cada proyecto – respondemos por WhatsApp.",
     },
     servicios: {
-      heading: "Paquetes y Precios Transparentes",
-      intro: "Soluciones a medida para dueños de negocios. Precios realistas, sin sorpresas ni letra chica. Cotización personalizada en 24h.",
-      desde: "desde",
-      consultCta: "Consultar este paquete",
-      waMessage: "Hola, quiero cotización para",
-      note: "Precios referenciales febrero 2026. Personalizamos según necesidades.",
-      backHome: "← Volver al inicio",
-      packages: [
+      heading: "Soluciones digitales para problemas digitales.",
+      intro: "No vendemos herramientas sueltas. Primero entendemos cómo trabaja tu negocio y después proponemos la solución que resuelve el problema real.",
+      journeyHeading: "El recorrido de un cliente",
+      journeyIntro: "Todo negocio con actividad real tiene este recorrido. Intervenimos justo donde se corta, no en todos lados.",
+      journey: [
+        { title: "Descubre", text: "Te encuentra por una publicación, un anuncio o una recomendación." },
+        { title: "Busca información", text: "Quiere conocer precios, productos, horarios o servicios." },
+        { title: "Intenta comunicarse", text: "Escribe por WhatsApp o Instagram." },
+        { title: "Evalúa la compra", text: "Necesita información clara, confianza y una respuesta." },
+        { title: "Compra o reserva", text: "La oportunidad se concreta." },
+      ],
+      areasHeading: "Nuestras tres áreas de trabajo",
+      areas: [
         {
-          title: "Sitios Web / Landings",
-          features: [
-            "Diseño responsive premium",
-            "SEO básico incluido",
-            "Dominio y hosting",
-            "Formulario de contacto",
-            "Integración con redes sociales",
-            "Soporte post-lanzamiento",
+          title: "Presencia digital",
+          tagline: "Webs, landing pages, cartas digitales, catálogos y páginas comerciales.",
+          points: [
+            "Landing pages comerciales",
+            "Cartas digitales y catálogos",
+            "Páginas de servicios",
+            "Integración con WhatsApp",
+            "Formularios y botones de contacto",
           ],
         },
         {
-          title: "Tiendas Virtuales",
-          features: [
-            "Catálogo ilimitado de productos",
-            "Carrito de compras seguro",
-            "Integración Mercado Pago",
-            "Panel de administración",
-            "Control de stock",
-            "Mobile-first + capacitación",
+          title: "Contenido comercial",
+          tagline: "Producción audiovisual y gráfica para presentar productos, servicios y propuestas.",
+          points: [
+            "Videos de presentación de productos y servicios",
+            "Reels de demostración",
+            "Fotografías comerciales",
+            "Carruseles informativos",
+            "Piezas para promociones y campañas",
           ],
         },
         {
-          title: "Herramientas / Apps Web",
-          features: [
-            "Dashboards personalizados",
-            "Gamificación y engagement",
-            "Sistema POS integrado",
-            "Integraciones avanzadas",
-            "Base de datos + API",
-            "Soporte continuo dedicado",
+          title: "Atención y automatización",
+          tagline: "WhatsApp, respuestas, formularios, seguimiento e integraciones.",
+          points: [
+            "Respuestas automáticas y mensajes de bienvenida",
+            "Menús de opciones y clasificación de consultas",
+            "Captura de datos y derivación al área indicada",
+            "Seguimiento de interesados",
+            "Integraciones con formularios, agendas y otras herramientas",
           ],
         },
       ],
+      processHeading: "Cómo trabajamos",
+      process: [
+        { title: "Diagnóstico sin cargo", text: "Contanos qué pasa en tu negocio y detectamos dónde se corta el recorrido del cliente." },
+        { title: "Propuesta con alcance claro", text: "Definimos qué se hace, en qué plazo y qué necesitás de tu lado. Sin letra chica." },
+        { title: "Entrega y seguimiento", text: "Entregamos, probamos con vos y ajustamos lo que haga falta." },
+      ],
+      cta: "Pedir diagnóstico sin cargo",
+      waMessage: "Hola, quiero pedir un diagnóstico para mi negocio",
+      note: "Cada proyecto se cotiza según su alcance. Sin costos sorpresa.",
+      backHome: "← Volver al inicio",
     },
   },
   pt: {
@@ -198,12 +215,14 @@ export const translations = {
     },
     services: {
       heading: "Nossos serviços",
+      intro: "Ajudamos negócios com atividade real a resolver os pontos onde o percurso de um cliente se interrompe: de quando descobrem você até quando compram.",
       items: [
-        { title: "Landings", description: "Ideal para começar rápido e converter visitas em clientes." },
-        { title: "Lojas Virtuais", description: "Venda online com carrinho seguro e pagamentos integrados." },
-        { title: "Ferramentas / Apps", description: "Automatize seu dia a dia com dashboards e gamificação." },
+        { title: "Presença digital", description: "Sites, landing pages, cardápios digitais e catálogos que apresentam seu negócio com clareza e facilitam o contato." },
+        { title: "Conteúdo comercial", description: "Vídeos, fotos e peças gráficas para mostrar seus produtos e serviços como eles merecem." },
+        { title: "Atendimento e automação", description: "WhatsApp organizado: respostas automáticas, classificação de consultas e encaminhamento para a área indicada sem demoras." },
       ],
-      cta: "Ver pacotes e preços",
+      cta: "Solicitar diagnóstico sem custo",
+      ctaDetail: "Conheça o enfoque completo →",
     },
     portfolio: {
       heading1: "Projetos que ",
@@ -238,51 +257,66 @@ export const translations = {
       waPrefix: "Olá! Sou",
     },
     footer: {
-      priceNote: "Preços adaptados à sua região – cotação final pelo WhatsApp.",
+      priceNote: "Cotação sob medida para cada projeto – respondemos pelo WhatsApp.",
     },
     servicios: {
-      heading: "Pacotes e Preços Transparentes",
-      intro: "Soluções sob medida para donos de negócios. Preços realistas, sem surpresas. Cotação personalizada em 24h.",
-      desde: "a partir de",
-      consultCta: "Consultar este pacote",
-      waMessage: "Olá, quero cotação para",
-      note: "Preços referenciais fevereiro 2026. Personalizamos conforme necessidades.",
-      backHome: "← Voltar ao início",
-      packages: [
+      heading: "Soluções digitais para problemas digitais.",
+      intro: "Não vendemos ferramentas soltas. Primeiro entendemos como seu negócio trabalha e depois propomos a solução que resolve o problema real.",
+      journeyHeading: "O percurso de um cliente",
+      journeyIntro: "Todo negócio com atividade real tem este percurso. Atuamos exatamente onde ele se interrompe, não em todos os pontos.",
+      journey: [
+        { title: "Descobre", text: "Encontra você por uma publicação, um anúncio ou uma indicação." },
+        { title: "Busca informação", text: "Quer saber preços, produtos, horários ou serviços." },
+        { title: "Tenta se comunicar", text: "Escreve pelo WhatsApp ou Instagram." },
+        { title: "Avalia a compra", text: "Precisa de informação clara, confiança e uma resposta." },
+        { title: "Compra ou reserva", text: "A oportunidade se concretiza." },
+      ],
+      areasHeading: "Nossas três áreas de trabalho",
+      areas: [
         {
-          title: "Sites / Landings",
-          features: [
-            "Design responsivo premium",
-            "SEO básico incluído",
-            "Domínio e hospedagem",
-            "Formulário de contato",
-            "Integração com redes sociais",
-            "Suporte pós-lançamento",
+          title: "Presença digital",
+          tagline: "Sites, landing pages, cardápios digitais, catálogos e páginas comerciais.",
+          points: [
+            "Landing pages comerciais",
+            "Cardápios digitais e catálogos",
+            "Páginas de serviços",
+            "Integração com WhatsApp",
+            "Formulários e botões de contato",
           ],
         },
         {
-          title: "Lojas Virtuais",
-          features: [
-            "Catálogo ilimitado de produtos",
-            "Carrinho de compras seguro",
-            "Integração Mercado Pago",
-            "Painel de administração",
-            "Controle de estoque",
-            "Mobile-first + capacitação",
+          title: "Conteúdo comercial",
+          tagline: "Produção audiovisual e gráfica para apresentar produtos, serviços e propostas.",
+          points: [
+            "Vídeos de apresentação de produtos e serviços",
+            "Reels de demonstração",
+            "Fotografias comerciais",
+            "Carrusséis informativos",
+            "Peças para promoções e campanhas",
           ],
         },
         {
-          title: "Ferramentas / Apps Web",
-          features: [
-            "Dashboards personalizados",
-            "Gamificação e engajamento",
-            "Sistema POS integrado",
-            "Integrações avançadas",
-            "Banco de dados + API",
-            "Suporte contínuo dedicado",
+          title: "Atendimento e automação",
+          tagline: "WhatsApp, respostas, formulários, acompanhamento e integrações.",
+          points: [
+            "Respostas automáticas e mensagens de boas-vindas",
+            "Menús de opções e classificação de consultas",
+            "Captura de dados e encaminhamento para a área indicada",
+            "Acompanhamento de interessados",
+            "Integrações com formulários, agendas e outras ferramentas",
           ],
         },
       ],
+      processHeading: "Como trabalhamos",
+      process: [
+        { title: "Diagnóstico sem custo", text: "Conte o que acontece no seu negócio e detectamos onde o percurso do cliente se interrompe." },
+        { title: "Proposta com escopo claro", text: "Definimos o que será feito, em qual prazo e o que você precisa do seu lado. Sem letras miúdas." },
+        { title: "Entrega e acompanhamento", text: "Entregamos, testamos com você e ajustamos o que for necessário." },
+      ],
+      cta: "Solicitar diagnóstico sem custo",
+      waMessage: "Olá, quero solicitar um diagnóstico para meu negócio",
+      note: "Cada projeto é cotado conforme seu escopo. Sem custos surpresa.",
+      backHome: "← Voltar ao início",
     },
   },
 } as const;
@@ -298,8 +332,10 @@ export type Translations = {
   };
   services: {
     heading: string;
+    intro: string;
     items: readonly { title: string; description: string }[];
     cta: string;
+    ctaDetail: string;
   };
   portfolio: {
     heading1: string;
@@ -328,14 +364,20 @@ export type Translations = {
   servicios: {
     heading: string;
     intro: string;
-    desde: string;
-    consultCta: string;
+    journeyHeading: string;
+    journeyIntro: string;
+    journey: readonly { title: string; text: string }[];
+    areasHeading: string;
+    areas: readonly {
+      title: string;
+      tagline: string;
+      points: readonly string[];
+    }[];
+    processHeading: string;
+    process: readonly { title: string; text: string }[];
+    cta: string;
     waMessage: string;
     note: string;
     backHome: string;
-    packages: readonly {
-      title: string;
-      features: readonly string[];
-    }[];
   };
 };

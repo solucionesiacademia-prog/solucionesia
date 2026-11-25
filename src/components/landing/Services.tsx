@@ -1,12 +1,14 @@
 import { motion } from "framer-motion";
-import { Globe, ShoppingCart, LayoutDashboard } from "lucide-react";
+import { Globe, Video, MessageSquare } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/i18n/I18nContext";
 
-const serviceIcons = [Globe, ShoppingCart, LayoutDashboard];
+const serviceIcons = [Globe, Video, MessageSquare];
 
 const Services = () => {
   const { t } = useI18n();
+  const s = t.services;
 
   return (
     <section id="servicios" className="py-24 lg:py-32 bg-secondary/50">
@@ -16,13 +18,23 @@ const Services = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6 }}
-          className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-foreground text-center mb-16"
+          className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-foreground text-center mb-4"
         >
-          {t.services.heading}
+          {s.heading}
         </motion.h2>
 
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ delay: 0.1, duration: 0.5 }}
+          className="text-center text-muted-foreground max-w-2xl mx-auto mb-14 leading-relaxed"
+        >
+          {s.intro}
+        </motion.p>
+
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-          {t.services.items.map((service, i) => {
+          {s.items.map((service, i) => {
             const Icon = serviceIcons[i];
             return (
               <motion.div
@@ -48,13 +60,24 @@ const Services = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.4, duration: 0.5 }}
-          className="text-center mt-12"
+          className="flex flex-col items-center gap-4 mt-12"
         >
-          <a href="/servicios">
-            <Button variant="outline" size="lg" className="font-semibold">
-              {t.services.cta}
+          <a
+            href={`https://wa.me/5493794735500?text=${encodeURIComponent(t.servicios.waMessage)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Button variant="hero" size="lg" className="rounded-xl h-12 px-8 gap-2 font-semibold">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="hsl(142, 70%, 45%)">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+                <path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.75.75 0 00.917.918l4.462-1.494A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.368 0-4.56-.796-6.309-2.135a.75.75 0 00-.653-.128l-3.11 1.04 1.04-3.11a.75.75 0 00-.127-.654A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" />
+              </svg>
+              {s.cta}
             </Button>
           </a>
+          <Link to="/servicios" className="text-primary text-sm font-semibold hover:underline">
+            {s.ctaDetail}
+          </Link>
         </motion.div>
       </div>
     </section>

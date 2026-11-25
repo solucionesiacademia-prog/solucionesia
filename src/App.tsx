@@ -8,6 +8,7 @@ import ScrollToTop from "@/components/ScrollToTop";
 import Index from "./pages/Index";
 import Servicios from "./pages/Servicios";
 import PortfolioPage from "./pages/PortfolioPage";
+import HiddenProducts from "./pages/HiddenProducts";
 
 import NotFound from "./pages/NotFound";
 
@@ -25,6 +26,8 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/servicios" element={<Servicios />} />
             <Route path="/portfolio" element={<PortfolioPage />} />
+            {/* Unlisted internal page: not linked from anywhere */}
+            <Route path="/productos" element={<HiddenProducts />} />
 
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />

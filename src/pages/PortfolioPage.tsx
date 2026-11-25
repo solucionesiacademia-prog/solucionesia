@@ -5,9 +5,15 @@ import { useI18n } from "@/i18n/I18nContext";
 import Header from "@/components/landing/Header";
 import Footer from "@/components/landing/Footer";
 import ProjectCard from "@/components/landing/ProjectCard";
-import { projectMeta, categoryLabels, openAccessLabel, type ProjectCategory } from "@/data/projects";
+import {
+  projectMeta,
+  publicProjects,
+  categoryLabels,
+  openAccessLabel,
+  type ProjectCategory,
+} from "@/data/projects";
 
-const filters: (ProjectCategory | "all")[] = ["all", "store", "saas", "tool"];
+const allFilters: (ProjectCategory | "all")[] = ["all", "store", "saas", "tool"];
 
 const PortfolioPage = () => {
   const { t, locale } = useI18n();
@@ -15,8 +21,13 @@ const PortfolioPage = () => {
   const [filter, setFilter] = useState<ProjectCategory | "all">("all");
   const labels = categoryLabels[locale];
 
-  const items = p.projects
-    .map((project, i) => ({ project, meta: projectMeta[i], i }))
+  // Only show filters that actually have public projects
+  const filters = allFilters.filter(
+    (f) => f === "all" || publicProjects.some((i) => projectMeta[i].category === f)
+  );
+
+  const items = publicProjects
+    .map((i) => ({ project: p.projects[i], meta: projectMeta[i], i }))
     .filter(({ meta }) => filter === "all" || meta.category === filter);
 
   return (
