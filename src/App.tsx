@@ -9,6 +9,7 @@ import Index from "./pages/Index";
 import Servicios from "./pages/Servicios";
 import PortfolioPage from "./pages/PortfolioPage";
 import HiddenProducts from "./pages/HiddenProducts";
+import ProductLanding from "./pages/ProductLanding";
 
 import NotFound from "./pages/NotFound";
 
@@ -28,6 +29,8 @@ const App = () => (
             <Route path="/portfolio" element={<PortfolioPage />} />
             {/* Unlisted internal page: not linked from anywhere */}
             <Route path="/productos" element={<HiddenProducts />} />
+            {/* Campaign landings for own products */}
+            <Route path="/l/:slug" element={<ProductLanding />} />
 
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />

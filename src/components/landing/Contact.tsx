@@ -1,24 +1,104 @@
 import { useState } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useI18n } from "@/i18n/I18nContext";
 
-const Contact = () => {
-  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
-  const { t } = useI18n();
-  const c = t.contact;
+const EMAIL = "solucionesiacademia@gmail.com";
+const WA = "5493794735500";
 
-  const handleSubmit = (e: React.FormEvent) => {
+const copy = {
+  es: {
+    step: "Paso",
+    of: "de",
+    q1: "¿Qué tipo de negocio tenés?",
+    business: ["Gastronomía", "Tienda / comercio", "Gimnasio o centro", "Profesional / turnos", "Otro"],
+    q2: "¿Qué necesitás resolver?",
+    needs: ["Presencia digital", "Contenido comercial", "Atención y automatización", "No estoy seguro, quiero un diagnóstico"],
+    q3: "¿Cómo te contactamos?",
+    name: "Nombre",
+    email: "Email",
+    business_name: "Nombre del negocio (opcional)",
+    message: "Contanos brevemente tu situación (opcional)",
+    back: "Atrás",
+    next: "Siguiente",
+    send: "Enviar por WhatsApp",
+    mail: "Prefiero enviarlo por correo",
+    subject: "Nueva consulta desde la web",
+    labels: { name: "Nombre", email: "Email", bname: "Negocio", type: "Rubro", need: "Necesidad", msg: "Mensaje" },
+    hello: "Hola! Quiero hacer una consulta:",
+  },
+  pt: {
+    step: "Etapa",
+    of: "de",
+    q1: "Que tipo de negócio você tem?",
+    business: ["Gastronomia", "Loja / comércio", "Academia ou centro", "Profissional / agendamentos", "Outro"],
+    q2: "O que você precisa resolver?",
+    needs: ["Presença digital", "Conteúdo comercial", "Atendimento e automação", "Não tenho certeza, quero um diagnóstico"],
+    q3: "Como entramos em contato?",
+    name: "Nome",
+    email: "Email",
+    business_name: "Nome do negócio (opcional)",
+    message: "Conte brevemente sua situação (opcional)",
+    back: "Voltar",
+    next: "Próximo",
+    send: "Enviar pelo WhatsApp",
+    mail: "Prefiro enviar por email",
+    subject: "Nova consulta pelo site",
+    labels: { name: "Nome", email: "Email", bname: "Negócio", type: "Segmento", need: "Necessidade", msg: "Mensagem" },
+    hello: "Olá! Quero fazer uma consulta:",
+  },
+};
+
+const Contact = () => {
+  const { t, locale } = useI18n();
+  const c = t.contact;
+  const k = copy[locale];
+  const [step, setStep] = useState(0);
+  const [data, setData] = useState({ type: "", need: "", name: "", email: "", bname: "", msg: "" });
+
+  const summary = () =>
+    [
+      `${k.labels.name}: ${data.name}`,
+      `${k.labels.email}: ${data.email}`,
+      data.bname && `${k.labels.bname}: ${data.bname}`,
+      `${k.labels.type}: ${data.type}`,
+      `${k.labels.need}: ${data.need}`,
+      data.msg && `${k.labels.msg}: ${data.msg}`,
+    ]
+      .filter(Boolean)
+      .join("\n");
+
+  const contactValid = data.name.trim() && /\S+@\S+\.\S+/.test(data.email);
+
+  const sendWa = (e: React.FormEvent) => {
     e.preventDefault();
-    const { name, email, message } = formData;
-    const waMessage = `${c.waPrefix} ${name} (${email}). ${message}`;
-    window.open(
-      `https://wa.me/5493794735500?text=${encodeURIComponent(waMessage)}`,
-      "_blank"
-    );
+    if (!contactValid) return;
+    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(`${k.hello}\n\n${summary()}`)}`, "_blank");
   };
+
+  const mailHref = `mailto:${EMAIL}?subject=${encodeURIComponent(`${k.subject} - ${data.name}`)}&body=${encodeURIComponent(summary())}`;
+
+  const Choice = ({ options, field }: { options: string[]; field: "type" | "need" }) => (
+    <div className="grid gap-3">
+      {options.map((o) => (
+        <button
+          key={o}
+          type="button"
+          onClick={() => {
+            setData({ ...data, [field]: o });
+            setStep(step + 1);
+          }}
+          className={`text-left px-5 py-4 rounded-xl border bg-card font-medium transition-all hover:border-primary hover:text-primary ${
+            data[field] === o ? "border-primary text-primary" : "border-border text-foreground"
+          }`}
+        >
+          {o}
+        </button>
+      ))}
+    </div>
+  );
 
   return (
     <section id="contacto" className="py-24 lg:py-32 bg-secondary/50">
@@ -36,60 +116,64 @@ const Contact = () => {
           <p className="text-muted-foreground mb-12">{c.subtitle}</p>
         </motion.div>
 
-        <motion.form
-          onSubmit={handleSubmit}
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.2, duration: 0.6 }}
-          className="max-w-lg mx-auto space-y-4"
-        >
-          <Input
-            placeholder={c.namePlaceholder}
-            required
-            value={formData.name}
-            onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-            className="h-12 rounded-xl bg-card border-border"
-          />
-          <Input
-            type="email"
-            placeholder={c.emailPlaceholder}
-            required
-            value={formData.email}
-            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-            className="h-12 rounded-xl bg-card border-border"
-          />
-          <Textarea
-            placeholder={c.messagePlaceholder}
-            required
-            rows={4}
-            value={formData.message}
-            onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-            className="rounded-xl bg-card border-border resize-none"
-          />
-          <Button type="submit" variant="hero" size="lg" className="w-full rounded-xl h-12">
-            {c.send}
-          </Button>
-        </motion.form>
+        <form onSubmit={sendWa} className="max-w-lg mx-auto">
+          <div className="flex items-center justify-between mb-3 text-xs font-semibold text-muted-foreground">
+            <span>{k.step} {step + 1} {k.of} 3</span>
+          </div>
+          <div className="h-1.5 rounded-full bg-border mb-8 overflow-hidden">
+            <motion.div className="h-full bg-primary" animate={{ width: `${((step + 1) / 3) * 100}%` }} />
+          </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.4, duration: 0.5 }}
-          className="text-center mt-8"
-        >
-          <p className="text-muted-foreground text-sm mb-4">{c.altText}</p>
-          <a href="https://wa.me/5493794735500" target="_blank" rel="noopener noreferrer">
-            <Button variant="whatsapp" size="lg" className="gap-3 rounded-xl h-12 px-8">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
-                <path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.75.75 0 00.917.918l4.462-1.494A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.368 0-4.56-.796-6.309-2.135a.75.75 0 00-.653-.128l-3.11 1.04 1.04-3.11a.75.75 0 00-.127-.654A9.96 9.96 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z" />
-              </svg>
-              {c.altCta}
-            </Button>
-          </a>
-        </motion.div>
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={step}
+              initial={{ opacity: 0, x: 30 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -30 }}
+              transition={{ duration: 0.25 }}
+            >
+              {step === 0 && (
+                <>
+                  <h3 className="text-lg font-bold text-foreground mb-4">{k.q1}</h3>
+                  <Choice options={k.business} field="type" />
+                </>
+              )}
+              {step === 1 && (
+                <>
+                  <h3 className="text-lg font-bold text-foreground mb-4">{k.q2}</h3>
+                  <Choice options={k.needs} field="need" />
+                </>
+              )}
+              {step === 2 && (
+                <div className="space-y-4">
+                  <h3 className="text-lg font-bold text-foreground">{k.q3}</h3>
+                  <Input aria-label={k.name} placeholder={k.name} required value={data.name}
+                    onChange={(e) => setData({ ...data, name: e.target.value })} className="h-12 rounded-xl bg-card" />
+                  <Input aria-label={k.email} type="email" placeholder={k.email} required value={data.email}
+                    onChange={(e) => setData({ ...data, email: e.target.value })} className="h-12 rounded-xl bg-card" />
+                  <Input aria-label={k.business_name} placeholder={k.business_name} value={data.bname}
+                    onChange={(e) => setData({ ...data, bname: e.target.value })} className="h-12 rounded-xl bg-card" />
+                  <Textarea aria-label={k.message} placeholder={k.message} rows={3} value={data.msg}
+                    onChange={(e) => setData({ ...data, msg: e.target.value })} className="rounded-xl bg-card resize-none" />
+                  <Button type="submit" variant="whatsapp" size="lg" className="w-full rounded-xl h-12" disabled={!contactValid}>
+                    {k.send}
+                  </Button>
+                  {contactValid && (
+                    <a href={mailHref} className="block text-center text-sm text-primary font-semibold hover:underline">
+                      {k.mail}
+                    </a>
+                  )}
+                </div>
+              )}
+            </motion.div>
+          </AnimatePresence>
+
+          {step > 0 && (
+            <button type="button" onClick={() => setStep(step - 1)} className="mt-6 text-sm text-muted-foreground hover:text-primary">
+              ← {k.back}
+            </button>
+          )}
+        </form>
       </div>
     </section>
   );

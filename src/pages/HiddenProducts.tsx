@@ -6,6 +6,7 @@ import Header from "@/components/landing/Header";
 import Footer from "@/components/landing/Footer";
 import ProjectCard from "@/components/landing/ProjectCard";
 import { projectMeta, internalProjects, categoryLabels, openAccessLabel } from "@/data/projects";
+import { productLandings } from "@/data/landings";
 
 const HiddenProducts = () => {
   const { t, locale } = useI18n();
@@ -65,6 +66,19 @@ const HiddenProducts = () => {
                 />
               );
             })}
+          </div>
+
+          <div className="max-w-3xl mx-auto mt-12 bg-card border border-border rounded-2xl p-6">
+            <h2 className="font-bold text-foreground mb-3">Landings de campaña</h2>
+            <ul className="space-y-2 text-sm">
+              {productLandings.map((l) => (
+                <li key={l.slug}>
+                  <Link to={`/l/${l.slug}`} className="text-primary hover:underline">
+                    {p.projects[l.project].title}: /l/{l.slug}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
           <div className="text-center mt-16">
